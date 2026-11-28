@@ -1,0 +1,14 @@
+﻿# Command: dotnet test tests/SeatAllocation.Verification --no-build --collect:"XPlat Code Coverage"   (2026-11-25)
+Line coverage (Cobertura) from `dotnet test tests/SeatAllocation.Verification --collect:"XPlat Code Coverage"`.
+Report only, not a gate (05 NFR-19). Run on the final tree; 223 unit and integration tests passed (test-run-1.txt, test-run-2.txt).
+
+SeatAllocation.UseCases:    98.4%
+SeatAllocation.Core:         93.5%
+SeatAllocation.Storage: 97.1%
+SeatAllocation.WebApi:            95.8%   (excluding source-generated files under obj/)
+
+Measurement note: the coverage tool also counts source-generated files under obj/. Including them, the
+API figure is 48.7%. The figure excluding them is the one reported above.
+
+The end-to-end tests (tests/SeatAllocation.NetworkTests) run the API as a separate process, which coverage does
+not instrument, so they are not included in these numbers.

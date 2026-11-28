@@ -1,0 +1,80 @@
+﻿### Sample requests for the Course Waitlist API (VS Code REST Client / Visual Studio .http)
+### Run: dotnet run --project src/SeatAllocation.WebApi   (the launch profile listens on http://localhost:5217; if you change the port, set @baseUrl below)
+### Development settings give a demo course with ONE seat (Offering:Capacity = 1, appsettings.Development.json).
+### Seeded learners: L-1 eligible (MATH-101), L-2 ineligible (no MATH-101), L-3 eligible (MATH-101).
+### Run the requests in order: each expected result below follows from the steps before it.
+
+@baseUrl = http://localhost:5217
+@json = Content-Type: application/json
+
+### 1. Enroll L-1: the only seat is free. Expect 201, code "enrolled".
+POST {{baseUrl}}/api/v1/enrollments
+{{json}}
+
+{ "learnerId": "L-1" }
+
+### 2. Enroll L-3: the course is full. Expect 202, code "waitlisted", waitlistPosition 1.
+POST {{baseUrl}}/api/v1/enrollments
+{{json}}
+
+{ "learnerId": "L-3" }
+
+### 3. Duplicate enroll of L-1. Expect 409 "already_enrolled"; nothing changes.
+POST {{baseUrl}}/api/v1/enrollments
+{{json}}
+
+{ "learnerId": "L-1" }
+
+### 4. Ineligible learner L-2. Expect 422 "not_eligible" with missingPrerequisites ["MATH-101"]; not waitlisted.
+POST {{baseUrl}}/api/v1/enrollments
+{{json}}
+
+{ "learnerId": "L-2" }
+
+### 5. Snapshot. Expect enrolled ["L-1"], waitlist ["L-3"], seatsRemaining 0, version 2.
+GET {{baseUrl}}/api/v1/enrollments
+
+### 6. Drop the enrolled L-1. Expect 200 "dropped" with promotedLearnerId "L-3" (FIFO promotion).
+DELETE {{baseUrl}}/api/v1/enrollments/L-1
+
+### 7. Repeat the drop of L-1. Expect 404 "not_registered"; no second promotion.
+DELETE {{baseUrl}}/api/v1/enrollments/L-1
+
+### 8. Snapshot. Expect enrolled ["L-3"], waitlist [], seatsRemaining 0, version 3.
+GET {{baseUrl}}/api/v1/enrollments
+
+### 9. Enroll L-1 again: the seat is taken by L-3, so L-1 joins the waitlist. Expect 202 "waitlisted", position 1.
+POST {{baseUrl}}/api/v1/enrollments
+{{json}}
+
+{ "learnerId": "L-1" }
+
+### 10. Drop L-1 while it is waitlisted. Expect 200 "removed_from_waitlist"; no seat freed, nobody promoted.
+DELETE {{baseUrl}}/api/v1/enrollments/L-1
+
+### 11. Invalid learner ID. Expect 400 "validation_failed" with errors.learnerId; the value is not echoed.
+POST {{baseUrl}}/api/v1/enrollments
+{{json}}
+
+{ "learnerId": "../admin" }
+
+### 12. Unknown learner. Expect 404 "learner_not_found".
+POST {{baseUrl}}/api/v1/enrollments
+{{json}}
+
+{ "learnerId": "L-999" }
+
+### 13. Wrong content type. Expect 415 "unsupported_media_type".
+POST {{baseUrl}}/api/v1/enrollments
+Content-Type: text/plain
+
+{ "learnerId": "L-1" }
+
+### 14. Liveness and readiness. Expect 200 for both.
+GET {{baseUrl}}/health/live
+
+###
+GET {{baseUrl}}/health/ready
+
+### 15. Swagger (Development only). Expect 200 for the OpenAPI document; other environments return 404.
+GET {{baseUrl}}/openapi/v1.json

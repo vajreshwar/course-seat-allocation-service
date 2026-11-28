@@ -1,0 +1,2 @@
+﻿# Command: dotnet test tests/SeatAllocation.Verification --no-build --filter Category=Stress   (2026-11-25, STRESS_SCALE=1)
+Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 24 s - SeatAllocation.Tests.dll (net10.0)

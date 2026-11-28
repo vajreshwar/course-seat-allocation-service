@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/source/">
+    <Project Path="source/SeatAllocation.WebApi/SeatAllocation.WebApi.csproj" />
+    <Project Path="source/SeatAllocation.UseCases/SeatAllocation.UseCases.csproj" />
+    <Project Path="source/SeatAllocation.Core/SeatAllocation.Core.csproj" />
+    <Project Path="source/SeatAllocation.Storage/SeatAllocation.Storage.csproj" />
+  </Folder>
+  <Folder Name="/network-checks/">
+    <Project Path="SeatAllocation.NetworkChecks/SeatAllocation.NetworkTests.csproj" />
+  </Folder>
+  <Folder Name="/verification/">
+    <Project Path="SeatAllocation.Verification/SeatAllocation.Tests.csproj" />
+  </Folder>
+</Solution>

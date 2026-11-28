@@ -1,0 +1,7 @@
+﻿# Command: dotnet list SeatAllocation.slnx package --vulnerable --include-transitive   (2026-11-25)
+The given project `SeatAllocation.WebApi` has no vulnerable packages given the current sources.
+The given project `SeatAllocation.UseCases` has no vulnerable packages given the current sources.
+The given project `SeatAllocation.Core` has no vulnerable packages given the current sources.
+The given project `SeatAllocation.Storage` has no vulnerable packages given the current sources.
+The given project `SeatAllocation.NetworkTests` has no vulnerable packages given the current sources.
+The given project `SeatAllocation.Tests` has no vulnerable packages given the current sources.

@@ -1,0 +1,2 @@
+﻿# Command: dotnet test tests/SeatAllocation.NetworkTests --no-build   (2026-11-25)
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 3 s - SeatAllocation.NetworkTests.dll (net10.0)
